@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hookah House – Premium Shisha & Accessories</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --blue: #1a3a6b;
+  --mid-blue: #2563a8;
+  --light-blue: #5b9bd5;
+  --pale-blue: #c8dff5;
+  --accent: #7ab8f5;
+  --white: #ffffff;
+  --smoke: rgba(255,255,255,0.07);
+  --glass: rgba(255,255,255,0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ===== AGE GATE ===== */
+#age-gate {
+  position: fixed; inset: 0;
+  background: linear-gradient(135deg, #040d1a 0%, #0d2045 50%, #040d1a 100%);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.smoke-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(37,99,168,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 30%, rgba(122,184,245,0.1) 0%, transparent 50%);
+  animation: smokeShift 8s ease-in-out infinite alternate;
+}
+
+@keyframes smokeShift {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.05) rotate(2deg); }
+}
+
+.age-card {
+  position: relative;
+  text-align: center;
+  padding: 60px 50px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(122,184,245,0.3);
+  border-radius: 24px;
+  backdrop-filter: blur(20px);
+  max-width: 460px;
+  width: 90%;
+  box-shadow: 0 0 60px rgba(37,99,168,0.4), 0 0 120px rgba(37,99,168,0.1);
+  animation: fadeInScale 0.8s ease forwards;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.age-logo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  filter: drop-shadow(0 0 20px rgba(122,184,245,0.6));
+}
+
+.age-card h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.age-card p {
+  color: var(--pale-blue);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.age-warning {
+  font-size: 0.8rem !important;
+  color: rgba(200,223,245,0.6) !important;
+  margin-bottom: 30px !important;
+}
+
+.age-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.btn-enter {
+  padding: 14px 40px;
+  background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+  border: none;
+  border-radius: 50px;
+  color: white;
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(37,99,168,0.5);
+}
+
+.btn-enter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37,99,168,0.7);
+}
+
+.btn-exit {
+  padding: 14px 40px;
+  background: transparent;
+  border: 1px solid rgba(122,184,245,0.4);
+  border-radius: 50px;
+  color: var(--pale-blue);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-exit:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(122,184,245,0.7);
+}
+
+.age-decline {
+  display: none;
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  padding: 16px;
+  background: rgba(255,107,107,0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255,107,107,0.3);
+}
+
+/* ===== NAVBAR ===== */
+#main-site { display: none; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,22,40,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(122,184,245,0.15);
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.nav-logo img {
+  height: 45px;
+  filter: drop-shadow(0 0 8px rgba(122,184,245,0.5));
+}
+
+.nav-logo span {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--pale-blue);
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  cursor: pointer;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.insta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(122,184,245,0.3);
+  border-radius: 50%;
+  color: var(--accent);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.insta-link:hover {
+  background: rgba(122,184,245,0.15);
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+
+.phone-link {
+  color: var(--pale-blue);
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 1px;
+}
+
+.phone-link:hover { color: var(--accent); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #040d1a 0%, #0a1e42 50%, #0d2a5e 100%);
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatUp var(--dur, 6s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+  left: var(--left, 50%);
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-logo {
+  width: 160px;
+  filter: drop-shadow(0 0 40px rgba(122,184,245,0.8));
+  animation: logoPulse 4s ease-in-out infinite;
+  margin-bottom: 30px;
+}
+
+@keyframes logoPulse {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(122,184,245,0.7)); }
+  50% { filter: drop-shadow(0 0 60px rgba(122,184,245,1)); }
+}
+
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--white) 0%, var(--accent) 50%, var(--pale-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+
+.hero-tagline {
+  font-size: 1.1rem;
+  letter-spacing: 4px;
+  color: var(--pale-blue);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+
+.hero-cta {
+  display: inline-block;
+  padding: 16px 50px;
+  background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+  border-radius: 50px;
+  color: white;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 3px;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 40px rgba(37,99,168,0.6);
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 50px rgba(37,99,168,0.8);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--pale-blue);
+  opacity: 0.5;
+  animation: bounce 2s infinite;
+  font-size: 1.5rem;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ===== SECTION ===== */
+section {
+  padding: 80px 5%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title h2 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.section-title .line {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  margin: 0 auto 16px;
+}
+
+.section-title p {
+  color: var(--pale-blue);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ===== CATEGORY NAV ===== */
+.cat-nav {
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid rgba(122,184,245,0.1);
+  border-bottom: 1px solid rgba(122,184,245,0.1);
+  padding: 20px 5%;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cat-btn {
+  padding: 10px 24px;
+  border: 1px solid rgba(122,184,245,0.25);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--pale-blue);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cat-btn:hover, .cat-btn.active {
+  background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 20px rgba(37,99,168,0.4);
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.product-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(122,184,245,0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: pointer;
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(122,184,245,0.4);
+  box-shadow: 0 20px 60px rgba(37,99,168,0.3);
+}
+
+.product-img-wrap {
+  height: 240px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(26,58,107,0.3), rgba(37,99,168,0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.product-card:hover .product-img-wrap img {
+  transform: scale(1.06);
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+
+.product-info .brand {
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.product-price {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.add-cart-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px;
+  background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-family: 'Raleway', sans-serif;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-cart-btn:hover {
+  box-shadow: 0 4px 20px rgba(37,99,168,0.5);
+  transform: scale(1.02);
+}
+
+/* ===== FEATURES ===== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding: 60px 5%;
+  background: linear-gradient(180deg, var(--navy), rgba(26,58,107,0.2), var(--navy));
+}
+
+.feature-item {
+  text-align: center;
+  padding: 30px 20px;
+  border: 1px solid rgba(122,184,245,0.1);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.02);
+}
+
+.feature-icon { font-size: 2.2rem; margin-bottom: 14px; }
+
+.feature-item h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.feature-item p {
+  font-size: 0.83rem;
+  color: var(--pale-blue);
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
+/* ===== CART SIDEBAR ===== */
+#cart-sidebar {
+  position: fixed;
+  top: 0; right: -420px;
+  width: 420px;
+  height: 100vh;
+  background: rgba(10,22,40,0.98);
+  border-left: 1px solid rgba(122,184,245,0.2);
+  z-index: 200;
+  transition: right 0.4s ease;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(20px);
+}
+
+#cart-sidebar.open { right: 0; }
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(122,184,245,0.15);
+}
+
+.cart-header h3 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 3px;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.close-cart {
+  background: none;
+  border: none;
+  color: var(--pale-blue);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-cart:hover { color: var(--accent); }
+
+.cart-items { flex: 1; overflow-y: auto; }
+
+.cart-item {
+  display: flex;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(122,184,245,0.08);
+}
+
+.cart-item img {
+  width: 70px; height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 0.88rem; margin-bottom: 5px; }
+.cart-item-info span { color: var(--accent); font-size: 0.95rem; font-weight: 700; }
+
+.remove-item {
+  background: none;
+  border: none;
+  color: rgba(200,223,245,0.4);
+  cursor: pointer;
+  font-size: 1.2rem;
+  align-self: center;
+  transition: color 0.3s;
+}
+.remove-item:hover { color: #ff6b6b; }
+
+.cart-total {
+  padding: 20px 0;
+  border-top: 1px solid rgba(122,184,245,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cart-total span:first-child {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  color: var(--pale-blue);
+}
+
+.cart-total span:last-child {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+  border: none;
+  border-radius: 14px;
+  color: white;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 3px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 30px rgba(37,99,168,0.5);
+}
+
+.checkout-btn:hover {
+  box-shadow: 0 12px 40px rgba(37,99,168,0.7);
+  transform: translateY(-2px);
+}
+
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 199;
+  display: none;
+}
+
+.cart-overlay.open { display: block; }
+
+/* ===== CART BADGE ===== */
+.cart-badge-btn {
+  position: relative;
+  background: none;
+  border: 1px solid rgba(122,184,245,0.3);
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.cart-badge-btn:hover {
+  background: rgba(122,184,245,0.15);
+  border-color: var(--accent);
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px; right: -5px;
+  background: var(--light-blue);
+  color: white;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: linear-gradient(180deg, rgba(26,58,107,0.1), #040d1a);
+  border-top: 1px solid rgba(122,184,245,0.1);
+  padding: 60px 5% 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.footer-brand img {
+  height: 60px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 10px rgba(122,184,245,0.4));
+}
+
+.footer-brand h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.footer-brand p {
+  color: var(--pale-blue);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  opacity: 0.7;
+  max-width: 280px;
+}
+
+.footer-col h4 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  color: var(--pale-blue);
+  text-decoration: none;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.footer-col ul li a:hover { opacity: 1; color: var(--accent); }
+
+.footer-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.social-icon {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(122,184,245,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pale-blue);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.social-icon:hover {
+  background: rgba(122,184,245,0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(122,184,245,0.08);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-bottom p {
+  color: rgba(200,223,245,0.4);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+}
+
+.nicotine-warning {
+  background: rgba(255,160,50,0.08);
+  border: 1px solid rgba(255,160,50,0.2);
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.75rem;
+  color: rgba(255,200,100,0.7);
+  letter-spacing: 0.5px;
+}
+
+/* ===== ADMIN PAGE ===== */
+#admin-page {
+  display: none;
+  min-height: 100vh;
+  padding: 80px 5%;
+  background: var(--navy);
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(122,184,245,0.2);
+}
+
+.admin-header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  letter-spacing: 4px;
+  color: var(--accent);
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.admin-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(122,184,245,0.15);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.admin-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.admin-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+  color: var(--white);
+}
+
+.admin-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(122,184,245,0.2);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.88rem;
+  margin-bottom: 10px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.admin-input:focus { border-color: var(--accent); }
+
+.save-btn {
+  padding: 10px 24px;
+  background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.82rem;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.save-btn:hover {
+  box-shadow: 0 4px 15px rgba(37,99,168,0.5);
+}
+
+.saved-msg {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 0.78rem;
+  color: #6dde9a;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .phone-link span { display: none; }
+  #cart-sidebar { width: 100%; right: -100%; }
+}
+
+.hidden { display: none !important; }
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, var(--mid-blue), var(--light-blue));
+  color: white;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  letter-spacing: 1px;
+  z-index: 300;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s;
+  box-shadow: 0 8px 30px rgba(37,99,168,0.5);
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+</style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div id="age-gate">
+  <div class="smoke-bg"></div>
+  <div class="age-card">
+    <svg class="age-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(122,184,245,0.3)" stroke-width="2"/>
+      <circle cx="100" cy="100" r="85" fill="url(#agGrad)"/>
+      <defs>
+        <radialGradient id="agGrad" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#c8dff5"/>
+          <stop offset="100%" stop-color="#5b9bd5"/>
+        </radialGradient>
+      </defs>
+      <!-- hookah body -->
+      <ellipse cx="100" cy="118" rx="22" ry="10" fill="#1a3a6b"/>
+      <rect x="91" y="100" width="18" height="20" fill="#1a3a6b" rx="2"/>
+      <rect x="86" y="95" width="28" height="8" fill="#1a3a6b" rx="4"/>
+      <rect x="96" y="78" width="8" height="20" fill="#1a3a6b" rx="2"/>
+      <ellipse cx="100" cy="76" rx="14" ry="8" fill="#1a3a6b"/>
+      <rect x="72" y="126" width="56" height="6" fill="#1a3a6b" rx="3"/>
+      <!-- smoke -->
+      <path d="M97 62 Q94 54 97 46 Q100 38 97 30" fill="none" stroke="#1a3a6b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M103 60 Q107 52 103 44 Q99 36 103 28" fill="none" stroke="#1a3a6b" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <h1>HOOKAH HOUSE</h1>
+    <p>Premium Shisha & Accessories</p>
+    <p>You must be <strong>21 years or older</strong> to enter this website.</p>
+    <p class="age-warning">⚠ This product contains nicotine. Nicotine is an addictive chemical. Must be 21+ to purchase.</p>
+    <div class="age-buttons">
+      <button class="btn-enter" onclick="enterSite()">I AM 21+</button>
+      <button class="btn-exit" onclick="declineSite()">Under 21</button>
+    </div>
+    <div class="age-decline" id="age-decline">
+      <strong>Access Denied.</strong><br>
+      You must be 21 or older to visit this site.
+    </div>
+  </div>
+</div>
+
+<!-- MAIN SITE -->
+<div id="main-site">
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-logo" onclick="showPage('shop')">
+      <svg width="45" height="45" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(122,184,245,0.3)" stroke-width="2"/>
+        <circle cx="100" cy="100" r="85" fill="url(#navGrad)"/>
+        <defs>
+          <radialGradient id="navGrad" cx="40%" cy="40%">
+            <stop offset="0%" stop-color="#c8dff5"/>
+            <stop offset="100%" stop-color="#5b9bd5"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="100" cy="118" rx="22" ry="10" fill="#1a3a6b"/>
+        <rect x="91" y="100" width="18" height="20" fill="#1a3a6b" rx="2"/>
+        <rect x="86" y="95" width="28" height="8" fill="#1a3a6b" rx="4"/>
+        <rect x="96" y="78" width="8" height="20" fill="#1a3a6b" rx="2"/>
+        <ellipse cx="100" cy="76" rx="14" ry="8" fill="#1a3a6b"/>
+        <rect x="72" y="126" width="56" height="6" fill="#1a3a6b" rx="3"/>
+        <path d="M97 62 Q94 54 97 46 Q100 38 97 30" fill="none" stroke="#1a3a6b" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M103 60 Q107 52 103 44 Q99 36 103 28" fill="none" stroke="#1a3a6b" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>HOOKAH HOUSE</span>
+    </a>
+    <ul class="nav-links">
+      <li><a onclick="showPage('shop'); filterCategory('all')">Shop</a></li>
+      <li><a onclick="filterCategory('hookahs'); showPage('shop')">Hookahs</a></li>
+      <li><a onclick="filterCategory('shisha'); showPage('shop')">Shisha</a></li>
+      <li><a onclick="filterCategory('accessories'); showPage('shop')">Accessories</a></li>
+      <li><a onclick="filterCategory('coils'); showPage('shop')">Coils</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://www.instagram.com/abo_eyad.9?igsh=OGpsbmZlMWpobXp2" target="_blank" class="insta-link" title="Follow us on Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <circle cx="12" cy="12" r="3"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+      <a href="tel:71821416" class="phone-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4C1.6 2.31 2.32 1.35 3.4 1.18h3A2 2 0 0 1 8.38 2.9c.23 1.07.68 2.1 1.33 3a2 2 0 0 1-.45 2.22L8.09 9.37a16 16 0 0 0 6.54 6.54l1.15-1.17a2 2 0 0 1 2.22-.45 12.84 12.84 0 0 0 3 1.33A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>71 821 416</span>
+      </a>
+      <button class="cart-badge-btn" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SHOP PAGE -->
+  <div id="page-shop">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-particles" id="particles"></div>
+      <div class="hero-content">
+        <svg class="hero-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(122,184,245,0.3)" stroke-width="2"/>
+          <circle cx="100" cy="100" r="85" fill="url(#heroGrad)"/>
+          <defs>
+            <radialGradient id="heroGrad" cx="40%" cy="40%">
+              <stop offset="0%" stop-color="#d8eaf8"/>
+              <stop offset="100%" stop-color="#4a8fc4"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="100" cy="122" rx="26" ry="12" fill="#1a3a6b"/>
+          <rect x="89" y="100" width="22" height="24" fill="#1a3a6b" rx="3"/>
+          <rect x="83" y="93" width="34" height="10" fill="#1a3a6b" rx="5"/>
+          <rect x="95" y="70" width="10" height="26" fill="#1a3a6b" rx="3"/>
+          <ellipse cx="100" cy="68" rx="16" ry="9" fill="#1a3a6b"/>
+          <rect x="68" y="132" width="64" height="8" fill="#1a3a6b" rx="4"/>
+          <path d="M96 54 Q92 44 96 34 Q100 24 96 14" fill="none" stroke="#1a3a6b" stroke-width="3" stroke-linecap="round"/>
+          <path d="M104 52 Q109 42 104 32 Q99 22 104 12" fill="none" stroke="#1a3a6b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h1>HOOKAH HOUSE</h1>
+        <p class="hero-tagline">Premium Shisha · Accessories · Coils</p>
+        <button class="hero-cta" onclick="document.getElementById('shop-section').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+      </div>
+      <div class="hero-scroll">↓</div>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feature-item">
+        <div class="feature-icon">🌿</div>
+        <h3>Premium Quality</h3>
+        <p>Authentic Egyptian hookahs and top-brand shisha</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Quick & reliable shipping to your door</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💎</div>
+        <h3>Exclusive Selection</h3>
+        <p>Curated collection of the finest hookahs</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📞</div>
+        <h3>Expert Support</h3>
+        <p>Call us: <a href="tel:71821416" style="color:var(--accent)">71 821 416</a></p>
+      </div>
+    </div>
+
+    <!-- Shop Section -->
+    <section id="shop-section">
+      <div class="section-title">
+        <h2>Our Collection</h2>
+        <div class="line"></div>
+        <p>Hookahs · Shisha · Accessories · Coils</p>
+      </div>
+
+      <div class="cat-nav">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">All Products</button>
+        <button class="cat-btn" onclick="filterCategory('hookahs', this)">🪄 Hookahs</button>
+        <button class="cat-btn" onclick="filterCategory('shisha', this)">🌿 Shisha Tobacco</button>
+        <button class="cat-btn" onclick="filterCategory('accessories', this)">🔧 Accessories</button>
+        <button class="cat-btn" onclick="filterCategory('coils', this)">🔥 Coals & Coils</button>
+      </div>
+
+      <br>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div id="page-admin" class="hidden">
+    <div id="admin-page" style="display:block">
+      <div class="admin-header">
+        <h1>⚙ ADMIN PANEL</h1>
+        <button class="save-btn" onclick="showPage('shop')">← Back to Shop</button>
+      </div>
+      <p style="color:var(--pale-blue); margin-bottom:30px; opacity:0.7; font-size:0.85rem;">Edit product names, prices, and image URLs below. Changes apply instantly.</p>
+      <div class="admin-grid" id="admin-grid"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg width="60" height="60" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(122,184,245,0.3)" stroke-width="2"/>
+          <circle cx="100" cy="100" r="85" fill="url(#footerGrad)"/>
+          <defs>
+            <radialGradient id="footerGrad" cx="40%" cy="40%">
+              <stop offset="0%" stop-color="#c8dff5"/>
+              <stop offset="100%" stop-color="#5b9bd5"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="100" cy="118" rx="22" ry="10" fill="#1a3a6b"/>
+          <rect x="91" y="100" width="18" height="20" fill="#1a3a6b" rx="2"/>
+          <rect x="86" y="95" width="28" height="8" fill="#1a3a6b" rx="4"/>
+          <rect x="96" y="78" width="8" height="20" fill="#1a3a6b" rx="2"/>
+          <ellipse cx="100" cy="76" rx="14" ry="8" fill="#1a3a6b"/>
+          <rect x="72" y="126" width="56" height="6" fill="#1a3a6b" rx="3"/>
+          <path d="M97 62 Q94 54 97 46 Q100 38 97 30" fill="none" stroke="#1a3a6b" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>HOOKAH HOUSE</h3>
+        <p>Your premium destination for authentic hookahs, shisha tobacco, accessories and coals. Quality you can taste.</p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/abo_eyad.9?igsh=OGpsbmZlMWpobXp2" target="_blank" class="social-icon" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="3"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="tel:71821416" class="social-icon" title="Call Us">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4C1.6 2.31 2.32 1.35 3.4 1.18h3A2 2 0 0 1 8.38 2.9c.23 1.07.68 2.1 1.33 3a2 2 0 0 1-.45 2.22L8.09 9.37a16 16 0 0 0 6.54 6.54l1.15-1.17a2 2 0 0 1 2.22-.45 12.84 12.84 0 0 0 3 1.33A2 2 0 0 1 22 16.92z"/>
+            </svg>
+          </a>
+          <a onclick="showPage('admin')" style="cursor:pointer" class="social-icon" title="Admin">⚙</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a onclick="filterCategory('hookahs');showPage('shop')">Hookahs</a></li>
+          <li><a onclick="filterCategory('shisha');showPage('shop')">Shisha Tobacco</a></li>
+          <li><a onclick="filterCategory('accessories');showPage('shop')">Accessories</a></li>
+          <li><a onclick="filterCategory('coils');showPage('shop')">Coals & Coils</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:71821416">📞 71 821 416</a></li>
+          <li><a href="https://www.instagram.com/abo_eyad.9?igsh=OGpsbmZlMWpobXp2" target="_blank">📸 Instagram</a></li>
+          <li><a>🕐 Mon–Sun: 10am–10pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Hookah House. All rights reserved. | For 21+ only.</p>
+      <div class="nicotine-warning">⚠ WARNING: This product contains nicotine. Nicotine is an addictive chemical.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <h3>YOUR CART</h3>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <p style="color:var(--pale-blue);opacity:0.5;text-align:center;padding:40px 0;font-size:0.9rem;">Your cart is empty</p>
+  </div>
+  <div class="cart-total">
+    <span>TOTAL</span>
+    <span id="cart-total">$0.00</span>
+  </div>
+  <button class="checkout-btn" onclick="checkout()">CHECKOUT</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== PRODUCT DATA =====
+let products = [
+  // HOOKAHS
+  { id: 1, name: "KM All Night 1 Level", brand: "Khalil Mamoon", category: "hookahs", price: 115, img: "https://khalilmamoon.com/cdn/shop/files/2_26f24816-2de8-405a-be4e-d8d152496fc5_large.png?v=1765957847" },
+  { id: 2, name: "KM Azaz Egyptian Hookah", brand: "Khalil Mamoon", category: "hookahs", price: 128, img: "https://khalilmamoon.com/cdn/shop/files/3396_1ff6306a-9211-425d-9b91-4925242854c4_large.png?v=1765957227" },
+  { id: 3, name: "KM Fanus 2 Level", brand: "Khalil Mamoon", category: "hookahs", price: 138, img: "https://khalilmamoon.com/cdn/shop/files/3372_large.png?v=1765956446" },
+  { id: 4, name: "KM General Ice", brand: "Khalil Mamoon", category: "hookahs", price: 120, img: "https://khalilmamoon.com/cdn/shop/files/2_69324bda-ee5d-44dc-b63a-e97a8278ebe9_large.png?v=1765958200" },
+  { id: 5, name: "KM Turkey 1 Level", brand: "Khalil Mamoon", category: "hookahs", price: 125, img: "https://khalilmamoon.com/cdn/shop/files/3396_1ff6306a-9211-425d-9b91-4925242854c4_large.png?v=1765957227" },
+  { id: 6, name: "KM Star Small", brand: "Khalil Mamoon", category: "hookahs", price: 105, img: "https://khalilmamoon.com/cdn/shop/files/2_26f24816-2de8-405a-be4e-d8d152496fc5_large.png?v=1765957847" },
+  { id: 7, name: "KM Ice Eideco Medium", brand: "Khalil Mamoon", category: "hookahs", price: 99, img: "https://khalilmamoon.com/cdn/shop/files/2_69324bda-ee5d-44dc-b63a-e97a8278ebe9_large.png?v=1765958200" },
+
+  // SHISHA
+  { id: 8, name: "KM Tobacco 250g", brand: "Khalil Mamoon", category: "shisha", price: 17.99, img: "https://khalilmamoon.com/cdn/shop/files/tobacco_4569d764-a5b1-4bd5-b621-10413a00ea94_960X.jpg?v=1613722555" },
+  { id: 9, name: "KM Tobacco 1kg", brand: "Khalil Mamoon", category: "shisha", price: 49.99, img: "https://khalilmamoon.com/cdn/shop/files/tobacco_4569d764-a5b1-4bd5-b621-10413a00ea94_960X.jpg?v=1613722555" },
+  { id: 10, name: "Al Fakher 250g – Double Apple", brand: "Al Fakher", category: "shisha", price: 12.99, img: "https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=400&h=400&fit=crop" },
+  { id: 11, name: "Al Fakher 1kg – Mint", brand: "Al Fakher", category: "shisha", price: 34.99, img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&h=400&fit=crop" },
+  { id: 12, name: "Fumari White Gummi Bear 100g", brand: "Fumari", category: "shisha", price: 14.99, img: "https://images.unsplash.com/photo-1574263867128-2b7b5e2c2e99?w=400&h=400&fit=crop" },
+  { id: 13, name: "Mazaya Mixed Fruit 250g", brand: "Mazaya", category: "shisha", price: 13.99, img: "https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?w=400&h=400&fit=crop" },
+  { id: 14, name: "Starbuzz Exotic 100g", brand: "Starbuzz", category: "shisha", price: 15.99, img: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&h=400&fit=crop" },
+
+  // ACCESSORIES
+  { id: 15, name: "KM Hookah Base – Blue", brand: "Khalil Mamoon", category: "accessories", price: 24.99, img: "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=400&h=400&fit=crop" },
+  { id: 16, name: "Egyptian Clay Bowl", brand: "Khalil Mamoon", category: "accessories", price: 12.99, img: "https://images.unsplash.com/photo-1612538498456-e861df91d4d0?w=400&h=400&fit=crop" },
+  { id: 17, name: "Washable Silicone Hose", brand: "Premium", category: "accessories", price: 18.99, img: "https://images.unsplash.com/photo-1558171813-0c425e3a2588?w=400&h=400&fit=crop" },
+  { id: 18, name: "Metal Tongs", brand: "KM", category: "accessories", price: 8.99, img: "https://images.unsplash.com/photo-1591189863430-ab87e120f312?w=400&h=400&fit=crop" },
+  { id: 19, name: "Wind Cover / Chimney", brand: "Premium", category: "accessories", price: 9.99, img: "https://images.unsplash.com/photo-1617347454431-f49d7ff5c3b1?w=400&h=400&fit=crop" },
+  { id: 20, name: "Hookah Tray Stainless", brand: "KM", category: "accessories", price: 14.99, img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400&h=400&fit=crop" },
+  { id: 21, name: "Cleaning Brush Set", brand: "Premium", category: "accessories", price: 7.99, img: "https://images.unsplash.com/photo-1584542831085-77e0b7a8fe07?w=400&h=400&fit=crop" },
+  { id: 22, name: "Mouthpiece Tips x50", brand: "Hygienic", category: "accessories", price: 5.99, img: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400&h=400&fit=crop" },
+
+  // COILS / CHARCOAL
+  { id: 23, name: "Coconut Coals 1kg – Cube", brand: "Coco Nara", category: "coils", price: 19.99, img: "https://images.unsplash.com/photo-1601024445121-e5f7f8fa3f1e?w=400&h=400&fit=crop" },
+  { id: 24, name: "Quick-Light Coals x10", brand: "Three Kings", category: "coils", price: 4.99, img: "https://images.unsplash.com/photo-1563396983906-b3795482a59a?w=400&h=400&fit=crop" },
+  { id: 25, name: "Flat Coconut Coals 500g", brand: "Titanium", category: "coils", price: 14.99, img: "https://images.unsplash.com/photo-1600275669283-86b3d88ab7a0?w=400&h=400&fit=crop" },
+  { id: 26, name: "Electric Coal Burner", brand: "Premium", category: "coils", price: 29.99, img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" },
+];
+
+let cart = [];
+let currentCategory = 'all';
+
+// ===== AGE GATE =====
+function enterSite() {
+  document.getElementById('age-gate').style.opacity = '0';
+  document.getElementById('age-gate').style.transition = 'opacity 0.7s';
+  setTimeout(() => {
+    document.getElementById('age-gate').style.display = 'none';
+    document.getElementById('main-site').style.display = 'block';
+    renderProducts();
+    buildAdminPanel();
+    initParticles();
+  }, 700);
+}
+
+function declineSite() {
+  document.getElementById('age-decline').style.display = 'block';
+  document.querySelector('.age-buttons').style.display = 'none';
+}
+
+// ===== PARTICLES =====
+function initParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.setProperty('--left', Math.random() * 100 + '%');
+    p.style.setProperty('--dur', (4 + Math.random() * 6) + 's');
+    p.style.setProperty('--delay', (Math.random() * 8) + 's');
+    p.style.width = (1 + Math.random() * 2) + 'px';
+    p.style.height = p.style.width;
+    container.appendChild(p);
+  }
+}
+
+// ===== PRODUCTS =====
+function renderProducts(category) {
+  const grid = document.getElementById('product-grid');
+  if (!grid) return;
+  const filtered = category && category !== 'all'
+    ? products.filter(p => p.category === category)
+    : products;
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=400&h=400&fit=crop'">
+      </div>
+      <div class="product-info">
+        <div class="brand">${p.brand}</div>
+        <h3>${p.name}</h3>
+        <div class="product-price">$${p.price.toFixed(2)}</div>
+        <button class="add-cart-btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ===== CART =====
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...product, qty: 1 });
+  updateCartUI();
+  showToast(`✓ ${product.name} added to cart!`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('cart-total').textContent = '$' + total.toFixed(2);
+
+  const itemsEl = document.getElementById('cart-items');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<p style="color:var(--pale-blue);opacity:0.5;text-align:center;padding:40px 0;font-size:0.9rem;">Your cart is empty</p>';
+    return;
+  }
+  itemsEl.innerHTML = cart.map(c => `
+    <div class="cart-item">
+      <img src="${c.img}" alt="${c.name}" onerror="this.src='https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=200&h=200&fit=crop'">
+      <div class="cart-item-info">
+        <h4>${c.name}</h4>
+        <span>$${(c.price * c.qty).toFixed(2)}</span>
+        <div style="font-size:0.75rem;color:var(--pale-blue);opacity:0.6;margin-top:4px">Qty: ${c.qty}</div>
+      </div>
+      <button class="remove-item" onclick="removeFromCart(${c.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cart-sidebar').classList.toggle('open');
+  document.getElementById('cart-overlay').classList.toggle('open');
+}
+
+function checkout() {
+  if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  showToast(`🎉 Order placed! Total: $${total.toFixed(2)} — We'll contact you at 71 821 416`);
+  cart = [];
+  updateCartUI();
+  toggleCart();
+}
+
+// ===== PAGES =====
+function showPage(page) {
+  document.getElementById('page-shop').classList.toggle('hidden', page !== 'shop');
+  document.getElementById('page-admin').classList.toggle('hidden', page !== 'admin');
+  document.getElementById('site-footer').classList.toggle('hidden', page === 'admin');
+  window.scrollTo(0, 0);
+}
+
+// ===== ADMIN =====
+function buildAdminPanel() {
+  const grid = document.getElementById('admin-grid');
+  if (!grid) return;
+  grid.innerHTML = products.map(p => `
+    <div class="admin-card" id="admin-card-${p.id}">
+      <img src="${p.img}" alt="${p.name}" id="admin-img-${p.id}" onerror="this.src='https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=400&h=300&fit=crop'">
+      <h3>${p.name}</h3>
+      <input class="admin-input" id="a-name-${p.id}" value="${p.name}" placeholder="Product name">
+      <input class="admin-input" id="a-price-${p.id}" value="${p.price}" placeholder="Price ($)" type="number" step="0.01">
+      <input class="admin-input" id="a-img-${p.id}" value="${p.img}" placeholder="Image URL">
+      <select class="admin-input" id="a-cat-${p.id}">
+        <option value="hookahs" ${p.category==='hookahs'?'selected':''}>Hookahs</option>
+        <option value="shisha" ${p.category==='shisha'?'selected':''}>Shisha</option>
+        <option value="accessories" ${p.category==='accessories'?'selected':''}>Accessories</option>
+        <option value="coils" ${p.category==='coils'?'selected':''}>Coals & Coils</option>
+      </select>
+      <button class="save-btn" onclick="saveProduct(${p.id})">Save Changes</button>
+      <span class="saved-msg" id="saved-${p.id}">✓ Saved!</span>
+    </div>
+  `).join('');
+}
+
+function saveProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  p.name = document.getElementById(`a-name-${id}`).value;
+  p.price = parseFloat(document.getElementById(`a-price-${id}`).value);
+  p.img = document.getElementById(`a-img-${id}`).value;
+  p.category = document.getElementById(`a-cat-${id}`).value;
+  document.getElementById(`admin-img-${id}`).src = p.img;
+  renderProducts(currentCategory);
+  const msg = document.getElementById(`saved-${id}`);
+  msg.style.opacity = '1';
+  setTimeout(() => msg.style.opacity = '0', 2000);
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
